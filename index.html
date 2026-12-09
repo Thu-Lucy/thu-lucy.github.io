@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<!--
+  TRANG KHỞI CHẠY "LUCY" CHO ĐIỆN THOẠI – để icon màn hình chính hiện chai nước hoa nền kem.
+  CHỈ CẦN SỬA 1 DÒNG: thay link ở WEB_APP_URL bên dưới bằng link Web App của bạn (đuôi /exec).
+  Giữ nguyên các file ảnh .png và manifest.json trong CÙNG thư mục với file này.
+-->
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Lucy</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Lucy">
+<meta name="application-name" content="Lucy">
+<meta name="theme-color" content="#FDF8EF">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="apple-touch-icon-precomposed" sizes="180x180" href="apple-touch-icon-precomposed.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="manifest" href="manifest.json">
+<style>
+  html, body { margin: 0; height: 100%; background: #FDF8EF; font-family: system-ui, sans-serif; }
+  iframe { position: fixed; inset: 0; width: 100%; height: 100%; border: 0; }
+  #msg { display: none; padding: 32px 24px; text-align: center; color: #7A5C33; line-height: 1.6; }
+</style>
+</head>
+<body>
+<div id="msg"><img src="apple-touch-icon.png" width="90" height="90" style="border-radius:22px"><br><br>
+  <b>Chưa cài link Web App.</b><br>Mở file index.html, thay dòng WEB_APP_URL bằng link /exec của bạn.</div>
+<iframe id="app" title="Lucy"></iframe>
+<script>
+  var WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbxHegOp9AXJUOleRD3kpel3PRmNxBbyt68C2pJjJsAixwwGMKUN8c3q8vVMBp1lXP5iAA/exec';   // ← DÁN LINK /exec CỦA BẠN VÀO ĐÂY
+  if (WEB_APP_URL.indexOf('XXXXXXXX') > -1) {
+    document.getElementById('msg').style.display = 'block';
+    document.getElementById('app').style.display = 'none';
+  } else {
+    document.getElementById('app').src = WEB_APP_URL;
+  }
+</script>
+</body>
+</html>
